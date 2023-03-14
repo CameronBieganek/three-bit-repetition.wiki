@@ -49,13 +49,15 @@ function y_x(; θ, p)
 end
 ```
 
-The pdf for $Y$ can be written
+The `effective_ps = [p, 1-p]` line in the sampler for `X` is a trick needed if we plan to use StochasticAD.jl, because StochasticAD.jl does not yet support `if`-`else` statements.
+
+Now let's go back to the math. The pdf for $Y$ can be written
 
 ```math
 f_Y(y) = \theta^y (1-\theta)^{1-y}
 ```
 
-Thus, the conditional distribution $f_{X|Y}(x|y)$ can be written
+The conditional distribution $f_{X|Y}(x|y)$ can be written
 
 ```math
 f_{X|Y}(x|y) = \binom{3}{x} \left( p^{3-x} (1-p)^x \right)^y \left( p^x (1-p)^{3-x} \right)^{1-y}
