@@ -119,7 +119,7 @@ The $\hat{Y}_\mathrm{MAP}$ estimator should take on the value 1 when $f_{Y|X}(1|
 \hat{Y}_\mathrm{MAP} = I \left( \theta p^{3-x} (1-p)^x > (1-\theta) p^x (1-p)^{3-x} \right)
 ```
 
-We can algebraically manipulate the expression inside the indicator function to arrive at the following equivalent expression:
+We can algebraically manipulate the expression inside the indicator function to arrive at the following equivalent system of expressions:
 
 ```math
 p \in (0, \frac{1}{2}): \ \ \ X > \ln(\frac{1-\theta}{\theta}) / \ln(\frac{1-p}{p}) + \frac{3}{2}
@@ -129,4 +129,40 @@ p = \frac{1}{2}: \ \ \  \theta > 2
 ```
 ```math
 p \in (\frac{1}{2}, 1): \ \ \ X < \ln(\frac{1-\theta}{\theta}) / \ln(\frac{1-p}{p}) + \frac{3}{2}
+```
+
+So we see that for the MAP estimator, the decision boundary is shifted by an amount that depends on the values of $\theta$ and $p$. If $\theta=1/2$, then the MAP estimator reduces to the majority rule when $p < 1/2$ and the minority rule when $p > 1/2$. If $p=1/2$, then the MAP estimator reduces to guessing based on the prior probability of a 1. In other words, if the prior probability of a 1 ($\theta$) is 0.6, then Agent 2 should decode every word to a 1.
+
+There is a slight inaccuracy in the above system of expressions. If we have $\theta=p=1/2$, then the posterior probability is the same for both $Y=0$ and $Y=1$, so we can in fact guess any value for $Y$ without affecting our accuracy (which will be 0.5).
+
+Now let's code up our three estimators, $\hat{Y}_\mathrm{maj}$, $\hat{Y}_\mathrm{min}$, and $\hat{Y}_\mathrm{MAP}$:
+
+```julia
+# Samplers for the estimators (random variables) Ŷ_maj and Ŷ_min.
+ŷ_maj(x) = Int(x > 1.5)
+ŷ_min(x) = Int(x < 1.5)
+
+# Sampler for the estimator (random variable) Ŷ_MAP.
+function ŷ_MAP(x; θ, p)
+    msg(param) = "Parameter $param must be in the interval (0, 1)."
+    (0 < θ < 1) || throw(ArgumentError(msg("θ")))
+    (0 < p < 1) || throw(ArgumentError(msg("p")))
+
+    boundary(θ, p) = 1.5 + log((1-θ)/θ) / log((1-p)/p)
+
+    if p < 0.5
+        Int(x > boundary(θ, p))
+    elseif p > 0.5
+        Int(x < boundary(θ, p))
+    else # In this case p == 0.5
+        if θ == 0.5
+            # In this case, the posterior probability of Y==0 and Y==1 are
+            # the same (both equal to 1/2) for all values of x. So there is
+            # no unique argmax, so we can pick an arbitrary value for Ŷ.
+            1
+        else
+            Int(θ > 0.5)
+        end
+    end
+end
 ```
