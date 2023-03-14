@@ -112,3 +112,21 @@ We can promote $\hat{y}_\mathrm{MAP}$ to a random variable by promoting $x$ to $
 ```math
 \hat{Y}_\mathrm{MAP} = \mathrm{argmax}_y f_{Y|X}(y|X)
 ```
+
+The $\hat{Y}_\mathrm{MAP}$ estimator should take on the value 1 when $f_{Y|X}(1|x)$ is greater than $f_{Y|X}(0|x)$, and 0 otherwise. Thus we arrive at the following formula:
+
+```math
+\hat{Y}_\mathrm{MAP} = I \left( \theta p^{3-x} (1-p)^x > (1-\theta) p^x (1-p)^{3-x} \right)
+```
+
+We can algebraically manipulate the expression inside the indicator function to arrive at the following equivalent expression:
+
+```math
+p \in (0, \frac{1}{2}): \ \ \ X > ln(\frac{1-\theta}{\theta}) / ln(\frac{1-p}{p}) + \frac{3}{2}
+```
+```math
+p = \frac{1}{2}: \ \ \  \theta > 2
+```
+```math
+p \in (\frac{1}{2}, 1): \ \ \ X < ln(\frac{1-\theta}{\theta}) / ln(\frac{1-p}{p}) + \frac{3}{2}
+```
