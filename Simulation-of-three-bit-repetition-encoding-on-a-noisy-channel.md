@@ -24,3 +24,11 @@ Thus, the conditional distribution $f_{X|Y}(x|y)$ can be written
 ```math
 f_{X|Y}(x|y) = \binom{3}{x} \left( p^{3-x} (1-p)^x \right)^y \left( p^x (1-p)^{3-x} \right)^{1-y}
 ```
+
+Now we can use the formula $f_{Y,X} = f_{X|Y} f_Y$ to write down the joint distribution:
+
+```math
+f_{Y, X}(y, x) = \binom{3}{x} \left( \theta p^{3-x} (1-p)^x \right)^y \left( (1-\theta) p^x (1-p)^{3-x} \right)^{1-y}
+```
+
+I've written $f_{Y, X}(y, x)$ instead of $f_{X, Y}(x, y)$ because $Y$ can colloquially be said to *generate* or *cause* $X$, so I've chosen to write the arguments in the order of causation.
