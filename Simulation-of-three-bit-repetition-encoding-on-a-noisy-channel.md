@@ -135,7 +135,7 @@ So we see that for the MAP estimator, the decision boundary is shifted by an amo
 
 There is a slight inaccuracy in the above system of expressions. If we have $\theta=p=1/2$, then the posterior probability is the same for both $Y=0$ and $Y=1$, so we can in fact guess any value for $Y$ without affecting our accuracy (which will be 0.5).
 
-Now let's code up our three estimators, $\hat{Y}_\mathrm{maj}$, $\hat{Y}_\mathrm{min}$, and $\hat{Y}_\mathrm{MAP}$:
+Now let's code up our three estimators $\hat{Y}$ estimators:
 
 ```julia
 # Samplers for the estimators (random variables) Ŷ_maj and Ŷ_min.
