@@ -135,7 +135,7 @@ So we see that for the MAP estimator, the decision boundary is shifted by an amo
 
 There is a slight inaccuracy in the above system of expressions. If we have $\theta=p=1/2$, then the posterior probability is the same for both $Y=0$ and $Y=1$, so we can in fact guess any value for $Y$ without affecting our accuracy (which will be 0.5).
 
-Now let's code up our three estimators $\hat{Y}$ estimators:
+Now let's code up our three $\hat{Y}$ estimators:
 
 ```julia
 # Samplers for the estimators (random variables) Ŷ_maj and Ŷ_min.
@@ -164,5 +164,50 @@ function ŷ_MAP(x; θ, p)
             Int(θ > 0.5)
         end
     end
+end
+```
+
+We can run a Monte Carlo simulation with the following code to estimate the accuracy of our $\hat{Y}$ estimators over a range of values of $\theta$ and $p$.
+
+```julia
+p_range() = range(start=0.01, stop=0.99, length=99)
+
+function voting_accuracies(Ŷ_sampler; θ, n=50)
+    map(p_range()) do p
+        mean(1:n) do _
+            y, x = y_x(; θ, p)
+            ŷ = Ŷ_sampler(x)
+            Int(ŷ == y)
+        end
+    end
+end
+
+function MAP_accuracies(; θ, n=50)
+    map(p_range()) do p
+        mean(1:n) do _
+            y, x = y_x(; θ, p)
+            ŷ = ŷ_MAP(x; θ, p)
+            Int(ŷ == y)
+        end
+    end
+end
+
+function plot_accuracies(; θ, n)
+    majority_rule_accuracies = voting_accuracies(ŷ_maj; θ, n)
+    minority_rule_accuracies = voting_accuracies(ŷ_min; θ, n)
+    MAP_accuracies_ = MAP_accuracies(; θ, n)
+
+    f = Figure()
+    ax = Axis(f, title="Ŷ estimator accuracies", xlabel="p", ylabel="accuracy")
+    f[1, 1] = ax
+
+    ps = p_range()
+    lines!(ax, ps, MAP_accuracies_, linewidth=2, label="MAP")
+    lines!(ax, ps, majority_rule_accuracies, linewidth=2, label="majority rule")
+    lines!(ax, ps, minority_rule_accuracies, linewidth=2, label="minority rule")
+
+    f[1, 2] = Legend(f, ax, framevisible = false)
+
+    f
 end
 ```
