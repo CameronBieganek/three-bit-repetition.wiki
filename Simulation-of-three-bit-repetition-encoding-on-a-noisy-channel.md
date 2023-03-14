@@ -71,10 +71,20 @@ f_{Y,X}(y, x) = \binom{3}{x} \left( \theta p^{3-x} (1-p)^x \right)^y \left( (1-\
 
 I've written $f_{Y,X}(y, x)$ instead of $f_{X,Y}(x, y)$ because $Y$ can colloquially be said to *generate* or *cause* $X$, so I've chosen to write the arguments in the order of causation.
 
-Now that we understand how to generate samples from our model both analytically and numerically, let's examine decoding protocols that Agent 2 can use and let's assess their accuracy. One possible decoding protocol is *majority rule*: a word is decoded into the bit that occurs most commonly in the word. We will represent this protocol by the random variable $Y_\mathrm{maj}$, which is defined as follows,
+Now that we understand how to generate samples from our model both analytically and numerically, let's examine decoding protocols that Agent 2 can use and let's assess their accuracy. One possible decoding protocol is *majority rule*: a word is decoded into the bit that occurs most commonly in the word. We will represent this protocol by the random variable $\hat{Y}_\mathrm{maj}$, which is defined as follows,
 
 ```math
 \hat{Y}_\mathrm{maj} = I \left( X > \frac{3}{2} \right)
 ```
 
-where $I$ is the indicator function.
+where $I$ is the indicator function. $\hat{Y}_\mathrm{maj}$ is an estimator for the true value, $y$, taken on by the random variable $Y$. Another possible decoding protocol is *minority rule*: a word is decoded into the bit that occurs least commonly in the word. We will represent this protocol by the random variable $\hat{Y}_\mathrm{min}$, which is defined as follows,
+
+```math
+\hat{Y}_\mathrm{min} = I \left( X < \frac{3}{2} \right)
+```
+
+When $p$ is close to 0, we expect majority rule to be a good protocol, and when $p$ is close to 1, we expect minority rule to be a good protocol. We can derive another protocol by looking at the posterior probability distribution for $Y$, that is, the distribution of $Y$ conditioned on $X$. This distribution can be calculated using Bayes' Theorem:
+
+```math
+f_{Y|X}(y|x) = \frac{ f_{X|Y}(x|Y) f_Y(y) }{ f_X(x) } 
+```
