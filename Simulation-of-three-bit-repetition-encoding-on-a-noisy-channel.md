@@ -7,5 +7,12 @@ Consider two agents communicating through a noisy channel. Agent 1 sends a messa
 We will estimate the accuracy of decoding protocols via Monte Carlo simulation, and we will compare those results to the analytically calculated results. Let us describe the original bit value sent by Agent 1 by the random variable $Y \sim \mathrm{Ber}(\theta)$. So the prior probability that Agent 1 sends a 1 is equal to $\theta$, and the pdf for $Y$ can be written
 
 ```math
-f_Y(y) = \theta^y (1-\theta)^{1-y} \ .
+f_Y(y) = \theta^y (1-\theta)^{1-y}
+```
+
+Now let us define a second random variable, $X$, which is the number of 1's in the word that Agent 2 receives. The conditional distributions for $X$ are as follows:
+
+```math
+X | Y=0 \sim \mathrm{Bin}(3, p)
+X | Y=1 \sim \mathrm{Bin}(3, 1-p)
 ```
