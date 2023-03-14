@@ -86,5 +86,8 @@ where $I$ is the indicator function. $\hat{Y}_\mathrm{maj}$ is an estimator for 
 When $p$ is close to 0, we expect majority rule to be a good protocol, and when $p$ is close to 1, we expect minority rule to be a good protocol. We can derive another protocol by looking at the posterior probability distribution for $Y$, that is, the distribution of $Y$ conditioned on $X$. This distribution can be calculated using Bayes' Theorem:
 
 ```math
-f_{Y|X}(y|x) = \frac{ f_{X|Y}(x|Y) f_Y(y) }{ f_X(x) } 
+f_{Y|X}(y|x) = \frac{ f_{X|Y}(x|y) f_Y(y) }{ f_X(x) } 
+```
+```math
+= \frac{ \left( \theta p^{3-x} (1-p)^x \right)^y \left( (1-\theta) p^x (1-p)^{3-x} \right)^{1-y} }{ \theta p^{3-x} (1-p)^x + (1-\theta) p^x (1-p)^{3-x} }
 ```
