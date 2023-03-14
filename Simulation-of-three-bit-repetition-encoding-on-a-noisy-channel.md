@@ -19,7 +19,7 @@ X | Y=0 \sim \mathrm{Binomial}(3, p)
 X | Y=1 \sim \mathrm{Binomial}(3, 1-p)
 ```
 
-Thus, the conditional distribution `f_{X|Y}(x|y)` can be written
+Thus, the conditional distribution $f_{X|Y}(x|y)$ can be written
 
 ```math
 f_{X|Y}(x|y) = \binom{3}{x} \left( p^{3-x} (1-p)^x \right)^y \left( p^x (1-p)^{3-x} \right)^{1-y}
