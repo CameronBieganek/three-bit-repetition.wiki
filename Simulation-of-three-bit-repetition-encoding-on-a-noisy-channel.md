@@ -100,3 +100,15 @@ f_{Y|X}(1|x) = \frac{1}{\Gamma} \theta p^{3-x} (1-p)^x
 ```math
 f_{Y|X}(0|x) = \frac{1}{\Gamma} (1-\theta) p^x (1-p)^{3-x}
 ```
+
+It seems reasonable to take as our estimate for $y$ the value of $Y$ that maximizes the posterior probability. In other words, we take the value of $Y$ that is most likely given the value that we have observed for $X$. This estimate for $y$ is called the *maximum a posteriori* (MAP) estimate. Mathematically, this is expressed as follows:
+
+```math
+\hat{y}_\mathrm{MAP} = \mathrm{argmax}_y f_{Y|X}(y|x)
+```
+
+We can promote $\hat{y}_\mathrm{MAP}$ to a random variable by promoting $x$ to $X$ on the right hand side:
+
+```math
+\hat{Y}_\mathrm{MAP} = \mathrm{argmax}_y f_{Y|X}(y|X)
+```
