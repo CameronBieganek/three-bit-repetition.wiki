@@ -91,3 +91,5 @@ f_{Y|X}(y|x) = \frac{ f_{X|Y}(x|y) f_Y(y) }{ f_X(x) }
 ```math
 = \frac{ \left( \theta p^{3-x} (1-p)^x \right)^y \left( (1-\theta) p^x (1-p)^{3-x} \right)^{1-y} }{ \theta p^{3-x} (1-p)^x + (1-\theta) p^x (1-p)^{3-x} }
 ```
+
+The quick brown fox $\hat{Y}_\mathrm{maj}$ jumped over the lazy dog.
