@@ -74,7 +74,7 @@ I've written $f_{Y,X}(y, x)$ instead of $f_{X,Y}(x, y)$ because $Y$ can colloqui
 Now that we understand how to generate samples from our model both analytically and numerically, let's examine decoding protocols that Agent 2 can use and let's assess their accuracy. One possible decoding protocol is *majority rule*: a word is decoded into the bit that occurs most commonly in the word. We will represent this protocol by the random variable $Y_\mathrm{maj}$, which is defined as follows,
 
 ```math
-Y_\mathrm{maj} = I(X > \frac{3}{2})
+\hat{Y}_\mathrm{maj} = I \left( X > \frac{3}{2} \right)
 ```
 
 where $I$ is the indicator function.
