@@ -70,3 +70,11 @@ f_{Y,X}(y, x) = \binom{3}{x} \left( \theta p^{3-x} (1-p)^x \right)^y \left( (1-\
 ```
 
 I've written $f_{Y,X}(y, x)$ instead of $f_{X,Y}(x, y)$ because $Y$ can colloquially be said to *generate* or *cause* $X$, so I've chosen to write the arguments in the order of causation.
+
+Now that we understand how to generate samples from our model both analytically and numerically, let's examine decoding protocols that Agent 2 can use and let's assess their accuracy. One possible decoding protocol is *majority rule*: a word is decoded into the bit that occurs most commonly in the word. We will represent this protocol by the random variable $Y_\mathrm{maj}$, which is defined as follows,
+
+```math
+Y_\mathrm{maj} = I(X > \frac{3}{2})
+```
+
+where $I$ is the indicator function.
