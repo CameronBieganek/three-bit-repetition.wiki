@@ -122,11 +122,11 @@ The $\hat{Y}_\mathrm{MAP}$ estimator should take on the value 1 when $f_{Y|X}(1|
 We can algebraically manipulate the expression inside the indicator function to arrive at the following equivalent expression:
 
 ```math
-p \in (0, \frac{1}{2}): \ \ \ X > ln(\frac{1-\theta}{\theta}) / ln(\frac{1-p}{p}) + \frac{3}{2}
+p \in (0, \frac{1}{2}): \ \ \ X > \ln(\frac{1-\theta}{\theta}) / \ln(\frac{1-p}{p}) + \frac{3}{2}
 ```
 ```math
 p = \frac{1}{2}: \ \ \  \theta > 2
 ```
 ```math
-p \in (\frac{1}{2}, 1): \ \ \ X < ln(\frac{1-\theta}{\theta}) / ln(\frac{1-p}{p}) + \frac{3}{2}
+p \in (\frac{1}{2}, 1): \ \ \ X < \ln(\frac{1-\theta}{\theta}) / \ln(\frac{1-p}{p}) + \frac{3}{2}
 ```
