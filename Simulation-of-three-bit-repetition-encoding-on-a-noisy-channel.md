@@ -25,7 +25,7 @@ Thus, the conditional distribution $f_{X|Y}(x|y)$ can be written
 f_{X|Y}(x|y) = \binom{3}{x} \left( p^{3-x} (1-p)^x \right)^y \left( p^x (1-p)^{3-x} \right)^{1-y}
 ```
 
-Now we can use the formula $f_{Y,X} = f_{X|Y} f_Y$ to write down the joint distribution:
+Now we can use the formula $f_{Y,X}(y, x) = f_{X|Y}(x|y) f_Y(y)$ to write down the joint distribution:
 
 ```math
 f_{Y,X}(y, x) = \binom{3}{x} \left( \theta p^{3-x} (1-p)^x \right)^y \left( (1-\theta) p^x (1-p)^{3-x} \right)^{1-y}
