@@ -4,7 +4,7 @@ Consider two agents communicating through a noisy channel. Agent 1 sends a messa
 
 # Analysis
 
-We will estimate the accuracy of decoding protocols via Monte Carlo simulation, and we will compare those results to the analytically calculated results. Let us describe the original bit value sent by Agent 1 by the random variable $Y \~ \mathrm{Ber}(\theta)$. So the prior probability that Agent 1 sends a 1 is equal to $\theta$, and the pdf for $Y$ can be written
+We will estimate the accuracy of decoding protocols via Monte Carlo simulation, and we will compare those results to the analytically calculated results. Let us describe the original bit value sent by Agent 1 by the random variable $Y \sim \mathrm{Ber}(\theta)$. So the prior probability that Agent 1 sends a 1 is equal to $\theta$, and the pdf for $Y$ can be written
 
 ```math
 a = 1 + b
