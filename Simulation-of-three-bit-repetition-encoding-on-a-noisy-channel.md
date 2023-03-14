@@ -77,7 +77,7 @@ Now that we understand how to generate samples from our model both analytically 
 \hat{Y}_\mathrm{maj} = I \left( X > \frac{3}{2} \right)
 ```
 
-where $I$ is the indicator function. The random variable $\hat{Y}_1$ is an estimator for the true value, $y$, taken on by the random variable $Y$. Another possible decoding protocol is *minority rule*: a word is decoded into the bit that occurs least commonly in the word. We will represent this protocol by the random variable $\hat{Y}_\mathrm{min}$, which is defined as follows,
+where $I$ is the indicator function. The random variable $Y_\mathrm{maj}$ is an estimator for the true value, $y$, taken on by the random variable $Y$. Another possible decoding protocol is *minority rule*: a word is decoded into the bit that occurs least commonly in the word. We will represent this protocol by the random variable $\hat{Y}_\mathrm{min}$, which is defined as follows,
 
 ```math
 \hat{Y}_\mathrm{min} = I \left( X < \frac{3}{2} \right)
