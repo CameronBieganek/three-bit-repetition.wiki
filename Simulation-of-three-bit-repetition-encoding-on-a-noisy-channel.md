@@ -4,17 +4,23 @@ Consider two agents communicating through a noisy channel. Agent 1 sends a messa
 
 # Analysis
 
-We will estimate the accuracy of decoding protocols via Monte Carlo simulation, and we will compare those results to the analytically calculated results. Let us describe the original bit value sent by Agent 1 by the random variable $Y \sim \mathrm{Ber}(\theta)$. So the prior probability that Agent 1 sends a 1 is equal to $\theta$, and the pdf for $Y$ can be written
+We will estimate the accuracy of decoding protocols via Monte Carlo simulation, and we will compare those results to the analytically calculated results. Let us describe the original bit value sent by Agent 1 by the random variable $Y \sim \mathrm{Bernoulli}(\theta)$. So the prior probability that Agent 1 sends a 1 is equal to $\theta$, and the pdf for $Y$ can be written
 
 ```math
 f_Y(y) = \theta^y (1-\theta)^{1-y}
 ```
 
-Now let us define a second random variable, $X$, which is the number of 1's in the word that Agent 2 receives. The conditional distributions for $X$ are as follows:
+Now let us define a second random variable, $X$, which is the number of 1's in the word that Agent 2 receives. The distribution of $X$ conditioned on $Y=0$ or $Y=1$ is:
 
 ```math
-X | Y=0 \sim \mathrm{Bin}(3, p)
+X | Y=0 \sim \mathrm{Binomial}(3, p)
 ```
 ```math
-X | Y=1 \sim \mathrm{Bin}(3, 1-p)
+X | Y=1 \sim \mathrm{Binomial}(3, 1-p)
+```
+
+Thus, the conditional distribution `f_{X|Y}(x|y)` can be written
+
+```math
+f_{X|Y}(x|y) = \binom{3}{x} \left( p^{3-x} (1-p)^x \right)^y \left( p^x (1-p)^{3-x} \right)^{1-y}
 ```
