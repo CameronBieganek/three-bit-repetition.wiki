@@ -315,6 +315,10 @@ E(A_\mathrm{maj}) = (1 - p^3) + 3p(1 - p)^2
 ```
 
 
+## Estimating the parameters from data
 
+Now suppose we wish to estimate the values of $\theta$ and $p$ from data. Suppose we have a data set $n$ tuples $(y, x)$. How can we estimate the parameter values? We will describe two approaches here. One classical analytical approach is Maximum Likelihood Estimation (MLE). It is not always possible to calculate an analytical MLE for a given statistical model, but in our case we can. The likelihood in our case can be written as
 
-## Estimating the prior probability and the channel noise
+```math
+L(\theta, p) = \prod_{i=1}^n \binom{3}{x_i} \left( \theta p^{3-x_i} (1-p)^{x_i} \right)^{y_i} \left( (1-theta) p^{x_i} (1-p)^{3-x_i} \right)^{1-y_i}
+```
