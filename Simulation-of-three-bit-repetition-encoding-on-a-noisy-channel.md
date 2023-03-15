@@ -423,10 +423,10 @@ Unfortunately, StochasticAD is not able to differentiate the loss function. It t
 Bayesian inference is well suited for analyzing our communication problem. Suppose Agent 1 sends a paragraph to Agent 2. The values of $y$ and $x$ are recorded for each word, and this data is used to learn the parameters $\theta$ and $p$. Now suppose that Agent 1 re-sends the same paragraph to Agent 2, and Agent 2 uses the learned values of $\theta$ and $p$ to decode the paragraph. The random variables representing the observed data from the first time the paragraph is sent will be denoted $Y_i$ and $X_i$, where $i \in {1, ..., n}$. The random variables representing the input bits and the output words observed by Agent 2 when the paragraph is transmitted a second time will be denoted $Z_j$ and $W_j$, where $j \in {1, .... n}$. This scenario can be modeled with the following Bayesian model:
 
 ```math
-\theta \sim Beta(2, 2)
+\theta \sim \mathrm{Beta}(2, 2)
 ```
 ```math
-p \sim Beta(2, 2)
+p \sim \mathrm{Beta}(2, 2)
 ```
 ```math
 Y_i \sim \mathrm{Bern}(\theta)
@@ -441,6 +441,11 @@ Z_j \sim \mathrm{Bern}(\theta)
 W_j \sim \mathrm{Binom} \left( 3, p^{1-z_i} (1-p)^{z_i} \right)
 ```
 
+This model is represented graphically in the following image:
+
 <img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes1.png" width="400">
+
+We this model in hand, we can calculate the posterior probability distribution for $Z_j$. In the Bayesian literature, this posterior distribution would typically be denoted $p(\mathbf{z} | \mathbf{y}, \mathbf{x}, \mathbf{w})$.
+
 
 <img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes2.png" width="400">
