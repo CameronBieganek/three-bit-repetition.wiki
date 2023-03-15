@@ -445,7 +445,34 @@ This model is represented graphically in the following image:
 
 <img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes1.png" width="400">
 
-We this model in hand, we can calculate the posterior probability distribution for $Z_j$. In the Bayesian literature, this posterior distribution would typically be denoted $p(\mathbf{z} | \mathbf{y}, \mathbf{x}, \mathbf{w})$.
+We this model in hand, we can calculate the posterior probability distribution for $Z_j$. In the Bayesian literature, this posterior distribution would typically be denoted $p(\mathbf{z} | \mathbf{y}, \mathbf{x}, \mathbf{w})$. Once we have the posterior distribution, we can use MAP estimation as our decoding protocol to decode the words $w_j$.
 
+A more useful scenario is the scenario where $p$ is measured on one paragraph, and the measured value is used to decode a second paragraph that is different from the first paragraph. In this case, we have two prior probabilities that are probably not equal, $\theta_1 \neq \theta_2$. Luckily, this can be easily handled in the Bayesian framework. Here is the Bayesian model we could use:
+
+```math
+\theta_1 \sim \mathrm{Beta}(2, 2)
+```
+```math
+\theta_2 \sim \mathrm{Beta}(2, 2)
+```
+```math
+p \sim \mathrm{Beta}(2, 2)
+```
+```math
+Y_i \sim \mathrm{Bern}(\theta_1)
+```
+```math
+X_i \sim \mathrm{Binom} \left( 3, p^{1-y_i} (1-p)^{y_i} \right) 
+```
+```math
+Z_j \sim \mathrm{Bern}(\theta_2)
+```
+```math
+W_j \sim \mathrm{Binom} \left( 3, p^{1-z_i} (1-p)^{z_i} \right)
+```
+
+And here is the graphical representation of that model:
 
 <img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes2.png" width="400">
+
+Note that now $j$ ranges from 1 to $m$, since the two paragraphs may have different lengths.
