@@ -423,6 +423,8 @@ Unfortunately, StochasticAD is not able to differentiate the loss function. It t
 
 Use Bayesian inference.
 
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes1.png" width="200">
+
 ![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes1.png)
 
 ![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes2.png)
