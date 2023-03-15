@@ -331,3 +331,22 @@ The MLE estimates for $\theta$ and $p$ are the values that maximize the likeliho
 ```math
 \hat{\theta} = \frac{1}{n} \sum_{i=1}^n y_i
 ```
+
+Here is some Julia code to a) generate data from the joint distribution of $Y$ and $X$, and b) calculate the MLE estimates of $theta$ and $p$:
+
+```julia
+# Create an iterator of samples (y, x).
+generate_data(; n, θ, p) = (y_x(; θ, p) for _ in 1:n)
+
+function maximum_likelihood_estimator(data)
+    θ̂ = mean(first, data)
+
+    p̂ = mean(data) do (y, x)
+        (1/3)*x - (2/3)*x*y + y
+    end
+
+    θ̂, p̂
+end
+```
+
+We would also like to take a sampling approach to estimating $\theta$ and $p$ from the data.
