@@ -214,5 +214,9 @@ end
 
 Here are a few plots of the estimator accuracies for various values of $\theta$ (listed in the title) and $p$ (varied along the horizontal axis). For each setting of the parameters, the estimators are sampled 1000 times. The plotted curves display the average of those samples at each value of $p$.
 
+![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_estimator_accuracies_theta_0_1.png)
 
+![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_estimator_accuracies_theta_0_3.png)
+
+![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_estimator_accuracies_theta_0_5.png)
 
