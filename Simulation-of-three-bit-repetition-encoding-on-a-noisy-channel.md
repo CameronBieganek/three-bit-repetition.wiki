@@ -302,8 +302,17 @@ end
 
 Here are a few plots of the analytical accuracies:
 
+![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_1.png)
 
+![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_3.png)
 
+![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_5.png)
+
+It turns out that the accuracies of the majority rule estimator and the minority rule estimator are independent of the value of $\theta$. In fact, you can derive the following analytical accuracy of $\hat{Y}\mathrm{maj}$:
+
+```math
+E(A_\mathrm{maj}) = (1 - p^3) + 3p(1 - p)^2
+```
 
 
 
