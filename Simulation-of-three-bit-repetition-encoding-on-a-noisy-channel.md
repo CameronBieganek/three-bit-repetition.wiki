@@ -2,9 +2,8 @@
 
 Consider two agents communicating through a noisy channel. Agent 1 sends a message to Agent 2. Each bit that Agent 1 sends is encoded in a three-bit-repetition encoding. A three-bit code will be referred to as a *word*, and a sequence of words will be referred to as a *paragraph*. When transmitting a word, each bit in the word has a probability $p$ of flipping. We wish to assess the expected accuracy of various decoding protocols. In the following, we will tackle the problem both analytically and by simulating the problem with Julia code.
 
-# Analysis
 
-## Accuracy of decoding
+# Accuracy of decoding
 
 Let us describe the original bit value sent by Agent 1 by the random variable $Y$, which follows a Bernoulli distribution with parameter $\theta$:
 
@@ -315,7 +314,7 @@ E(A_\mathrm{maj}) = (1 - p^3) + 3p(1 - p)^2
 ```
 
 
-## Estimating the parameters from data
+# Estimating the parameters from data
 
 Now suppose we wish to estimate the values of $\theta$ and $p$ from data. Suppose we have a data set $n$ tuples $(y, x)$. How can we estimate the parameter values? We will describe two approaches here. One classical analytical approach is Maximum Likelihood Estimation (MLE). It is not always possible to calculate an analytical MLE for a given statistical model, but in our case we can. The likelihood in our case can be written as
 
@@ -419,9 +418,28 @@ And here is a plot of the stochastic loss function averaged over a sample size o
 Unfortunately, StochasticAD is not able to differentiate the loss function. It throws an error that says `hash` is not supported. This error is caused by the use of `StatsBase.countmap` in the loss function definition. I tried some other approaches, but they ran into similar issues, since StochasticAD does not support `setindex!` or `if`-`else` blocks. I'm not sure if there's a reasonable way to write this loss function such that StochasticAD can differentiate it.
 
 
-# Discussion
+# Bayesian inference.
 
-Use Bayesian inference.
+Bayesian inference is well suited for analyzing our communication problem. Suppose Agent 1 sends a paragraph to Agent 2. The values of $y$ and $x$ are recorded for each word, and this data is used to learn the parameters $\theta$ and $p$. Now suppose that Agent 1 re-sends the same paragraph to Agent 2, and Agent 2 uses the learned values of $\theta$ and $p$ to decode the paragraph. The random variables representing the observed data from the first time the paragraph is sent will be denoted $Y_i$ and $X_i$, where $i \in {1, ..., n}$. The random variables representing the input bits and the output words observed by Agent 2 when the paragraph is transmitted a second time will be denoted $Z_j$ and $W_j$, where $j \in {1, .... n}$. This scenario can be modeled with the following Bayesian model:
+
+```math
+\theta \sim Beta(2, 2)
+```
+```math
+p \sim Beta(2, 2)
+```
+```math
+Y_i \sim \mathrm{Bern}(\theta)
+```
+```math
+X_i \sim \mathrm{Binom} \left( 3, p^{1-y_i} (1-p)^{y_i} \right) 
+```
+```math
+Z_j \sim \mathrm{Bern}(\theta)
+```
+```math
+W_j \sim \mathrm{Binom} \left( 3, p^{1-z_i} (1-p)^{z_i} \right)
+```
 
 <img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes1.png" width="400">
 
