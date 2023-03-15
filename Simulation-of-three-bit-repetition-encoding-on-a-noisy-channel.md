@@ -332,7 +332,7 @@ The MLE estimates for $\theta$ and $p$ are the values that maximize the likeliho
 \hat{\theta} = \frac{1}{n} \sum_{i=1}^n y_i
 ```
 
-Here is some Julia code to a) generate data from the joint distribution of $Y$ and $X$, and b) calculate the MLE estimates of $theta$ and $p$:
+Here is some Julia code to a) generate data from the joint distribution of $Y$ and $X$, and b) calculate the MLE estimates of $\theta$ and $p$:
 
 ```julia
 # Create an iterator of samples (y, x).
@@ -349,4 +349,17 @@ function maximum_likelihood_estimator(data)
 end
 ```
 
-We would also like to take a sampling approach to estimating $\theta$ and $p$ from the data.
+We would also like to take a sampling approach to estimating $\theta$ and $p$ from the data. To do this, we can write a Julia function that samples from a stochastic loss function, and use StochasticAD.jl to take the gradient of the loss function. Then the loss function can be optimized using stochastic gradient descent. We need a loss function that characterizes the difference between the observed data and the data that we sample from $f_{Y,X}(y, x; \theta, p)$. One approach is to calculate the empirical PDF for the observed data and the empirical PDF for the data sampled from $f_{Y,X}(y, x; \theta, p)$, and then sum up the absolute differences between the PDF values. Mathematically, this can be expressed as follows:
+
+```math
+\sum_{y \in R_Y} \sum_{x \in R_X} | \hat{f}(y, x) - \hat{f'}(y, x) |
+```
+
+where $f$ is empirical PDF for the simulated data and $f'$ is the empirical PDF for the observed data.
+
+
+
+
+# Discussion
+
+Use Bayesian inference.
