@@ -414,9 +414,9 @@ end
 
 And here is a plot of the stochastic loss function averaged over a sample size of 1000, and where the observed data set had 200 samples and was generated with $\theta=0.5$ and $p=0.2$:
 
+![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/stochastic_loss_curves.png)
 
-
-
+Unfortunately, StochasticAD is not able to differentiate the loss function. It throws an error that says `hash` is not supported. This error is caused by the use of `StatsBase.countmap` in the loss function definition. I tried some other approaches, but they ran into similar issues, since StochasticAD does not support `setindex!` or `if`-`else` blocks. I'm not sure if there's a reasonable way to write this loss function such that StochasticAD can differentiate it.
 
 
 # Discussion
