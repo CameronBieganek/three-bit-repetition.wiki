@@ -4,6 +4,8 @@ Consider two agents communicating through a noisy channel. Agent 1 sends a messa
 
 # Analysis
 
+## Accuracy of decoding
+
 Let us describe the original bit value sent by Agent 1 by the random variable $Y$, which follows a Bernoulli distribution with parameter $\theta$:
 
 ```math
@@ -220,3 +222,26 @@ Here are a few plots of the estimator accuracies for various values of $\theta$ 
 
 ![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_estimator_accuracies_theta_0_5.png)
 
+It is possible to analytically calculate the accuracy of our estimators. First, let us define accuracy random variables for each estimator, as follows:
+
+```math
+A_\mathrm{maj} = I(\hat{Y}_\mathrm{maj} = Y)
+```
+```math
+A_\mathrm{min} = I(\hat{Y}_\mathrm{min} = Y)
+```
+```math
+A_\mathrm{MAP} = I(\hat{Y}_\mathrm{MAP} = Y)
+```
+
+The expected value of $A_\mathrm{maj}$ can be calculated as follows:
+
+```math
+E(A_\mathrm{maj}) = \sum_{x \in R_X} \sum_{y \in R_Y} a_\mathrm{maj}(y, x) f_{Y,X}(y, x) 
+```
+
+
+
+
+
+## Estimating the prior probability and the channel noise
