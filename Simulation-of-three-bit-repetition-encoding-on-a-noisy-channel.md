@@ -240,7 +240,69 @@ The expected value of $A_\mathrm{maj}$ can be calculated as follows:
 E(A_\mathrm{maj}) = \sum_{y \in R_Y} \sum_{x \in R_X} a_\mathrm{maj}(y, x) f_{Y,X}(y, x) 
 ```
 
-A similar expression holds for $E(A_\mathrm{min})$ and $E(A_\mathrm{MAP})$.
+A similar expression holds for $E(A_\mathrm{min})$ and $E(A_\mathrm{MAP})$. The following Julia functions calculate and plot the analytical accuracies.
+
+```julia
+# y before x because y "generates" or "causes" x.
+function joint_pdf(y, x; θ, p)
+    binomial(3, x)  *
+        (θ * p^(3-x) * (1-p)^x)^y  *
+            ((1-θ) * p^x * (1-p)^(3-x))^(1-y)
+end
+
+y_x_range() = sort(vec(collect(Iterators.product(0:1, 0:3))); by=first)
+
+function analytical_voting_accuracy(Ŷ_sampler; θ, p)
+    y_x = y_x_range()
+
+    sum(y_x) do (y, x)
+        ŷ = Ŷ_sampler(x)
+        accuracy_y_x = Int(ŷ == y)
+        accuracy_y_x * joint_pdf(y, x; θ, p)
+    end
+end
+
+function analytical_MAP_accuracy(; θ, p)
+    y_x = y_x_range()
+
+    sum(y_x) do (y, x)
+        ŷ = ŷ_MAP(x; θ, p)
+        accuracy_y_x = Int(ŷ == y)
+        accuracy_y_x * joint_pdf(y, x; θ, p)
+    end
+end
+
+function analytical_voting_accuracies(Ŷ_sampler; θ)
+    map(p -> analytical_voting_accuracy(Ŷ_sampler; θ, p), p_range())
+end
+
+function analytical_MAP_accuracies(; θ)
+    map(p -> analytical_MAP_accuracy(; θ, p), p_range())
+end
+
+function plot_analytical_accuracies(; θ)
+    majority_rule_accuracies = analytical_voting_accuracies(ŷ_maj; θ)
+    minority_rule_accuracies = analytical_voting_accuracies(ŷ_min; θ)
+    MAP_accuracies = analytical_MAP_accuracies(; θ)
+
+    f = Figure()
+    ax = Axis(f, title="Analytical Ŷ estimator accuracies", xlabel="p", ylabel="accuracy")
+    f[1, 1] = ax
+
+    ps = p_range()
+    lines!(ax, ps, MAP_accuracies, linewidth=2, label="MAP")
+    lines!(ax, ps, majority_rule_accuracies, linewidth=2, label="majority rule")
+    lines!(ax, ps, minority_rule_accuracies, linewidth=2, label="minority rule")
+
+    f[1, 2] = Legend(f, ax, framevisible = false)
+
+    f
+end
+```
+
+Here are a few plots of the analytical accuracies:
+
+
 
 
 
