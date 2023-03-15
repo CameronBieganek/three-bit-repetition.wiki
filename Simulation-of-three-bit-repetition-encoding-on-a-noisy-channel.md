@@ -320,5 +320,14 @@ E(A_\mathrm{maj}) = (1 - p^3) + 3p(1 - p)^2
 Now suppose we wish to estimate the values of $\theta$ and $p$ from data. Suppose we have a data set $n$ tuples $(y, x)$. How can we estimate the parameter values? We will describe two approaches here. One classical analytical approach is Maximum Likelihood Estimation (MLE). It is not always possible to calculate an analytical MLE for a given statistical model, but in our case we can. The likelihood in our case can be written as
 
 ```math
-L(\theta, p) = \prod_{i=1}^n \binom{3}{x_i} \left( \theta p^{3-x_i} (1-p)^{x_i} \right)^{y_i} \left( (1-theta) p^{x_i} (1-p)^{3-x_i} \right)^{1-y_i}
+L(\theta, p) = \prod_{i=1}^n \binom{3}{x_i} \left( \theta p^{3-x_i} (1-p)^{x_i} \right)^{y_i} \left( (1-\theta) p^{x_i} (1-p)^{3-x_i} \right)^{1-y_i}
+```
+
+The MLE estimates for $\theta$ and $p$ are the values that maximize the likelihood function. After a bit of math, it can be shown that the estimators are given by
+
+```math
+\hat{p} = \frac{1}{3n} \sum_{i=1}^n (x_i - 2 x_i y_i + 3y_i)
+```
+```math
+\hat{\theta} = \frac{1}{n} \sum_{i=1}^n y_i
 ```
