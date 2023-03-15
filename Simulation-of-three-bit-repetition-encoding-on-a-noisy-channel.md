@@ -355,7 +355,66 @@ We would also like to take a sampling approach to estimating $\theta$ and $p$ fr
 \sum_{y \in R_Y} \sum_{x \in R_X} | \hat{f}(y, x) - \hat{f'}(y, x) |
 ```
 
-where $f$ is empirical PDF for the simulated data and $f'$ is the empirical PDF for the observed data.
+where $\hat{f}$ is the empirical PDF for the simulated data and $\hat{f}'$ is the empirical PDF for the observed data. Here is the Julia code for this loss function:
+
+```julia
+function make_empirical_pdf(data)
+    cm = countmap(data)
+    n = length(data)
+
+    function empirical_pdf(y, x)
+        # If (y, x) is not in the count map dict, that means
+        # that there were zero counts for that value in the
+        # data set, hence the default of 0 in `get`.
+        count = get(cm, (y, x), 0)
+        count/n
+    end
+end
+
+function make_loss(data; m)
+    observed_pdf = make_empirical_pdf(data)
+
+    # Sampler for the loss random variable.
+    function loss(ψ)
+        θ, p = ψ
+
+        # `data` is the observed data, and `samples` is generated
+        # data that we would like to match to the observed data.
+        samples = generate_data(; n=m, θ, p)
+        sampled_pdf = make_empirical_pdf(samples)
+
+        sum(y_x_range()) do (y, x)
+            abs(sampled_pdf(y, x) - observed_pdf(y, x))
+        end
+    end
+end
+
+function plot_loss(data)
+    loss = make_loss(data; m=length(data))
+
+    θs = 0.1:0.1:0.5
+    ps = p_range()
+
+    mean_loss = map(θs) do θ
+        [mean(loss([θ, p]) for _ in 1:1000) for p in ps]
+    end
+
+    f = Figure()
+    ax = Axis(f, title="Mean Loss", xlabel="p", ylabel="loss")
+    f[1, 1] = ax
+
+    foreach(θs, mean_loss) do θ, loss
+        lines!(ax, ps, loss, linewidth=2, label="θ=$θ")
+    end
+
+    f[1, 2] = Legend(f, ax, framevisible = false)
+    f
+end
+```
+
+And here is a plot of the stochastic loss function averaged over a sample size of 1000, and where the observed data set had 200 samples and was generated with $\theta=0.5$ and $p=0.2$:
+
+
 
 
 
