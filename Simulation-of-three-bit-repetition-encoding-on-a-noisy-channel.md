@@ -445,9 +445,9 @@ This model is represented graphically in the following image:
 
 <img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes1.png" width="400">
 
-The rectangular boxes around nodes are called *plates* and are a notational device to represent repeated subgraphs. We this model in hand, we can calculate the posterior probability distribution for $Z_j$. In the Bayesian literature, this posterior distribution would typically be denoted $p(\mathbf{z} | \mathbf{y}, \mathbf{x}, \mathbf{w})$. Once we have the posterior distribution, we can use MAP estimation as our decoding protocol to decode the words $w_j$.
+The rectangular boxes around nodes are called *plates* and are a notational device to represent repeated subgraphs. With this model in hand, we can calculate the posterior probability distribution for $Z_j$. In the Bayesian literature, this posterior distribution would typically be denoted $p(\mathbf{z} | \mathbf{y}, \mathbf{x}, \mathbf{w})$. Once we have the posterior distribution, we can use MAP estimation as our decoding protocol to decode the words $w_j$.
 
-A more useful scenario is the scenario where $p$ is measured on one paragraph, and the measured value is used to decode a second paragraph that is different from the first paragraph. In this case, we have two prior probabilities that are probably not equal, $\theta_1 \neq \theta_2$. Luckily, this can be easily handled in the Bayesian framework. Here is the Bayesian model we could use:
+A more useful scenario is the scenario where $p$ is measured on one paragraph, and the measured value is used to decode a second paragraph that is different from the first paragraph. In this case, we have two prior probabilities that are probably not equal, $\theta_1 \neq \theta_2$. Luckily, this can easily be handled in the Bayesian framework. Here is a Bayesian model we could use:
 
 ```math
 \theta_1 \sim \mathrm{Beta}(2, 2)
