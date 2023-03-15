@@ -475,4 +475,4 @@ And here is the graphical representation of that model:
 
 <img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes2.png" width="400">
 
-Note that now $j$ ranges from 1 to $m$, since the two paragraphs may have different lengths.
+Note that now $j$ ranges from 1 to $m$, since the two paragraphs may have different lengths. Once again, we would proceed to calculate $p(\mathbf{z} | \mathbf{y}, \mathbf{x}, \mathbf{w})$ and then use the MAP estimator to decode the words $w_j$.
