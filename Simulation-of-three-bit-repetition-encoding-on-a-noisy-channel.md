@@ -301,11 +301,11 @@ end
 
 Here are a few plots of the analytical accuracies:
 
-<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_1.png" width="600">
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/png/y_hat_analytical_accuracies_theta_0_1.png" width="600">
 
-<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_3.png" width="600">
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/png/y_hat_analytical_accuracies_theta_0_3.png" width="600">
 
-<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_5.png" width="600">
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/png/y_hat_analytical_accuracies_theta_0_5.png" width="600">
 
 It turns out that the accuracies of the majority rule estimator and the minority rule estimator are independent of the value of $\theta$. In fact, you can derive the following analytical accuracy of $\hat{Y}\mathrm{maj}$:
 
@@ -413,7 +413,7 @@ end
 
 And here is a plot of the stochastic loss function averaged over a sample size of 1000, and where the observed data set had 200 samples and was generated with $\theta=0.5$ and $p=0.2$:
 
-<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/stochastic_loss_curves.png" width="600">
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/png/stochastic_loss_curves.png" width="600">
 
 Unfortunately, StochasticAD is not able to differentiate the loss function. It throws an error that says `hash` is not supported. This error is caused by the use of `StatsBase.countmap` in the loss function definition. I tried some other approaches, but they ran into similar issues, since StochasticAD does not support `setindex!` or `if`-`else` blocks. I'm not sure if there's a reasonable way to write this loss function such that StochasticAD can differentiate it.
 
@@ -443,7 +443,7 @@ W_j \sim \mathrm{Binom} \left( 3, p^{1-z_i} (1-p)^{z_i} \right)
 
 This model is represented graphically in the following image:
 
-<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes1.png" width="400">
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/dot/bayes1.png" width="400">
 
 The rectangular boxes around nodes are called *plates* and are a notational device to represent repeated subgraphs. With this model in hand, we can calculate the posterior probability distribution for $Z_j$. In the Bayesian literature, this posterior distribution would typically be denoted $p(\mathbf{z} | \mathbf{y}, \mathbf{x}, \mathbf{w})$. Once we have the posterior distribution, we can use MAP estimation as our decoding protocol to decode the words $w_j$.
 
@@ -473,6 +473,6 @@ W_j \sim \mathrm{Binom} \left( 3, p^{1-z_i} (1-p)^{z_i} \right)
 
 And here is the graphical representation of that model:
 
-<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/bayes2.png" width="400">
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/dot/bayes2.png" width="400">
 
 Note that now $j$ ranges from 1 to $m$, since the two paragraphs may have different lengths. Once again, we would proceed to calculate $p(\mathbf{z} | \mathbf{y}, \mathbf{x}, \mathbf{w})$ and then use the MAP estimator to decode the words $w_j$.
