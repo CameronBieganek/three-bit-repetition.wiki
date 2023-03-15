@@ -418,7 +418,7 @@ And here is a plot of the stochastic loss function averaged over a sample size o
 Unfortunately, StochasticAD is not able to differentiate the loss function. It throws an error that says `hash` is not supported. This error is caused by the use of `StatsBase.countmap` in the loss function definition. I tried some other approaches, but they ran into similar issues, since StochasticAD does not support `setindex!` or `if`-`else` blocks. I'm not sure if there's a reasonable way to write this loss function such that StochasticAD can differentiate it.
 
 
-# Bayesian inference.
+# Bayesian inference
 
 Bayesian inference is well suited for analyzing our communication problem. Suppose Agent 1 sends a paragraph to Agent 2. The values of $y$ and $x$ are recorded for each word, and this data is used to learn the parameters $\theta$ and $p$. Now suppose that Agent 1 re-sends the same paragraph to Agent 2, and Agent 2 uses the learned values of $\theta$ and $p$ to decode the paragraph. The random variables representing the observed data from the first time the paragraph is sent will be denoted $Y_i$ and $X_i$, where $i \in {1, ..., n}$. The random variables representing the input bits and the output words observed by Agent 2 when the paragraph is transmitted a second time will be denoted $Z_j$ and $W_j$, where $j \in {1, .... n}$. This scenario can be modeled with the following Bayesian model:
 
