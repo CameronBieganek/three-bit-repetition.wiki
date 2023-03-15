@@ -216,11 +216,11 @@ end
 
 Here are a few plots of the estimator accuracies for various values of $\theta$ (listed in the title) and $p$ (varied along the horizontal axis). For each setting of the parameters, the estimators are sampled 1000 times. The plotted curves display the average of those samples at each value of $p$.
 
-<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_estimator_accuracies_theta_0_1.png" width="500">
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_estimator_accuracies_theta_0_1.png" width="600">
 
-<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_estimator_accuracies_theta_0_3.png" width="500">
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_estimator_accuracies_theta_0_3.png" width="600">
 
-<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_estimator_accuracies_theta_0_5.png" width="500">
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_estimator_accuracies_theta_0_5.png" width="600">
 
 It is possible to analytically calculate the accuracy of our estimators. First, let us define accuracy random variables for each estimator, as follows:
 
@@ -302,11 +302,11 @@ end
 
 Here are a few plots of the analytical accuracies:
 
-![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_1.png)
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_1.png" width="600">
 
-![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_3.png)
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_3.png" width="600">
 
-![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_5.png)
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/y_hat_analytical_accuracies_theta_0_5.png" width="600">
 
 It turns out that the accuracies of the majority rule estimator and the minority rule estimator are independent of the value of $\theta$. In fact, you can derive the following analytical accuracy of $\hat{Y}\mathrm{maj}$:
 
@@ -414,7 +414,7 @@ end
 
 And here is a plot of the stochastic loss function averaged over a sample size of 1000, and where the observed data set had 200 samples and was generated with $\theta=0.5$ and $p=0.2$:
 
-![](https://github.com/CameronBieganek/three-bit-repetition/blob/main/stochastic_loss_curves.png)
+<img src="https://github.com/CameronBieganek/three-bit-repetition/blob/main/stochastic_loss_curves.png" width="600">
 
 Unfortunately, StochasticAD is not able to differentiate the loss function. It throws an error that says `hash` is not supported. This error is caused by the use of `StatsBase.countmap` in the loss function definition. I tried some other approaches, but they ran into similar issues, since StochasticAD does not support `setindex!` or `if`-`else` blocks. I'm not sure if there's a reasonable way to write this loss function such that StochasticAD can differentiate it.
 
