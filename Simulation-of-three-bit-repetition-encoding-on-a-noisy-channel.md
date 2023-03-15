@@ -237,8 +237,10 @@ A_\mathrm{MAP} = I(\hat{Y}_\mathrm{MAP} = Y)
 The expected value of $A_\mathrm{maj}$ can be calculated as follows:
 
 ```math
-E(A_\mathrm{maj}) = \sum_{x \in R_X} \sum_{y \in R_Y} a_\mathrm{maj}(y, x) f_{Y,X}(y, x) 
+E(A_\mathrm{maj}) = \sum_{y \in R_Y} \sum_{x \in R_X} a_\mathrm{maj}(y, x) f_{Y,X}(y, x) 
 ```
+
+A similar expression holds for $E(A_\mathrm{min})$ and $E(A_\mathrm{MAP})$.
 
 
 
