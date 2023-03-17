@@ -114,7 +114,7 @@ We can promote $\hat{y}_\mathrm{MAP}$ to a random variable by promoting $x$ to $
 \hat{Y}_\mathrm{MAP} = \mathrm{argmax}_y f_{Y|X}(y|X)
 ```
 
-The $\hat{Y}_\mathrm{MAP}$ estimator should take on the value 1 when $f_{Y|X}(1|x)$ is greater than $f_{Y|X}(0|x)$, and 0 otherwise. Thus we arrive at the following formula:
+The `Ŷ_MAP` estimator should take on the value 1 when $f_{Y|X}(1|x)$ is greater than $f_{Y|X}(0|x)$, and 0 otherwise. Thus we arrive at the following formula:
 
 ```math
 \hat{Y}_\mathrm{MAP} = I \left( \theta p^{3-x} (1-p)^x > (1-\theta) p^x (1-p)^{3-x} \right)
